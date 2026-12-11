@@ -18,7 +18,8 @@ Yöntem (her dış kat için, test katı en sonda bir kez puanlanır):
      puanlanır.
 
 Kullanım (depo kökünden):
-    .venv/bin/python -m model.birlesik          # değerlendirme + demo modeli
+    .venv/bin/python -m model.birlesik                # değerlendirme + demo paketi
+    .venv/bin/python -m model.birlesik --yalniz-demo  # yalnızca demo paketi (~2 dk)
 """
 
 import argparse
@@ -152,20 +153,29 @@ def degerlendirme(kayitlar, n_jobs):
     return {s: ortak.degerlendir(*toplanan[s]) for s in sistemler}
 
 
+DEMO_KATI = 0
+
+
 def demo_sistemi(kayitlar, n_jobs, varsayim="temel"):
-    """Demoda kullanılacak sistem: 6 katın tamamında iç çapraz doğrulama
-    (eşik ve birleştirici), modeller 288 tohumun hepsiyle eğitilir."""
+    """Demoda kullanılacak sistem. Kat 0 (48 tohum) eğitimin dışında tutulur
+    ve demoda yalnızca bu aramalar oynatılır: model, gösterilen hiçbir aramayı
+    eğitimde görmemiştir. Kurulum, değerlendirmedeki 1. dış katla aynıdır:
+    kalan 5 katta iç çapraz doğrulama (eşik, birleştirici), modeller bu 5
+    katın tamamıyla eğitilir."""
     kat = ortak.katlar(kayitlar)
-    _, ayar, esik_metin, k_oof, p_oof = taban.ic_secim(kayitlar, kat, taban.AYARLAR_IC, n_jobs)
-    a_oof = ag_kat_disi(kayitlar, kat, varsayim)
+    egitim = [r for r in kayitlar if kat[r["tohum_id"]] != DEMO_KATI]
+    demo = [r for r in kayitlar if kat[r["tohum_id"]] == DEMO_KATI]
+    _, ayar, esik_metin, k_oof, p_oof = taban.ic_secim(egitim, kat, taban.AYARLAR_IC, n_jobs)
+    a_oof = ag_kat_disi(egitim, kat, varsayim)
     b = birlestirici_egit(k_oof, p_oof, a_oof)
     esik = ortak.esik_sec(k_oof, birlesik_akis(b, k_oof, p_oof, a_oof))
     paket = {
-        "metin_modeli": taban.egit(kayitlar, ayar),
+        "demo_kimlikleri": [r["id"] for r in demo],
+        "metin_modeli": taban.egit(egitim, ayar),
         "metin_bicimi": ayar[1],
         "metin_ayari": taban.ayar_ad(ayar),
         "metin_esigi": esik_metin,
-        "ag_modeli": ag_egit(kayitlar, varsayim),
+        "ag_modeli": ag_egit(egitim, varsayim),
         "ag_varsayimi": varsayim,
         "birlestirici": b,
         "esik": esik,
@@ -204,8 +214,13 @@ def tablo(sonuc):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--is-parcacigi", type=int, default=6)
+    ap.add_argument("--yalniz-demo", action="store_true", help="değerlendirmeyi atla, yalnızca demo paketini kur")
     args = ap.parse_args()
     kayitlar = ortak.yukle()
+    if args.yalniz_demo:
+        paket = demo_sistemi(kayitlar, args.is_parcacigi)
+        print(f"Demo sistemi: models/birlesik.joblib (metin {paket['metin_ayari']}, eşik {paket['esik']:.3f})")
+        return
     print(f"{len(kayitlar)} konuşma; konuşma + ağ verisi, 6 katlı iç içe gruplu çapraz doğrulama")
     sonuc = degerlendirme(kayitlar, args.is_parcacigi)
     tablo(sonuc)

@@ -1,0 +1,12 @@
+# Demo ve taban model
+numpy>=2.5
+scikit-learn>=1.10
+joblib>=1.6
+lightgbm>=4.7
+fastapi>=0.167
+uvicorn[standard]>=0.56
+pydantic>=2.14
+
+# Yalnızca dil modeli deneyleri için (model/dil.py, model/gomme.py)
+# torch>=2.11
+# transformers>=5.27

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CallWarden demo</title>
+  <link rel="stylesheet" href="/static/stil.css">
+</head>
+<body>
+  <header class="ust">
+    <div class="marka">
+      <span class="logo" aria-hidden="true">◉</span>
+      <div>
+        <h1>CallWarden</h1>
+        <p>Telefon dolandırıcılığına karşı konuşma anında uyarı</p>
+      </div>
+    </div>
+    <span class="rozet">Demo · benzetim verisi</span>
+  </header>
+
+  <main class="izgara">
+    <!-- SOL: telefon ekranı -->
+    <section class="telefon-sutun" aria-label="Telefon ekranı">
+      <div class="telefon">
+        <div class="durum-cubugu"><span id="saat">14:32</span><span>●●●● 4.5G</span></div>
+
+        <div id="bildirim" class="bildirim" hidden>
+          <strong>CallWarden</strong>
+          <span>Güvenilir kişiniz <b>Zeynep (kızınız)</b> bilgilendirildi: şüpheli bir arama sürüyor.</span>
+        </div>
+
+        <div class="arayan">
+          <div class="avatar" id="avatar" aria-hidden="true">?</div>
+          <div class="arayan-numara" id="arayan-numara">Arama seçin</div>
+          <div class="arayan-etiket" id="arayan-etiket">Sağdaki panelden bir arama seçip oynatın</div>
+          <div class="sure" id="sure">00:00</div>
+        </div>
+
+        <div class="risk-serit">
+          <div class="risk-ust"><span>Dolandırıcılık riski</span><span id="risk-deger">0</span></div>
+          <div class="risk-zemin"><div class="risk-dolgu" id="risk-dolgu"></div><div class="risk-esik" style="left:70%"></div></div>
+        </div>
+
+        <div class="konusma" id="konusma" aria-live="polite"></div>
+
+        <div class="tuslar" aria-hidden="true">
+          <span class="tus">🔇</span><span class="tus">⌨</span><span class="tus">🔊</span>
+          <span class="tus kapat">✆</span>
+        </div>
+
+        <div id="uyari" class="uyari" hidden role="alertdialog" aria-labelledby="uyari-baslik">
+          <div class="uyari-kart">
+            <div class="uyari-ikon" aria-hidden="true">!</div>
+            <h2 id="uyari-baslik">Bu arama dolandırıcılık olabilir</h2>
+            <ul>
+              <li>Kimseye para göndermeyin, altın teslim etmeyin.</li>
+              <li>Telefonunuza gelen kodu ve kart bilgilerinizi söylemeyin.</li>
+              <li>Gerçek kurumlar telefonda bunları istemez. Aramayı kapatıp kurumu kendiniz arayın.</li>
+            </ul>
+            <p class="uyari-neden" id="uyari-neden"></p>
+            <button class="dugme tehlike" id="kapat-dugme">Aramayı kapat</button>
+            <button class="dugme hafif" id="devam-dugme">Yine de devam et (demo)</button>
+          </div>
+        </div>
+      </div>
+      <p class="telefon-not">Ses ve metin telefondan çıkmaz; bu ekran cihaz üzerindeki uyarıyı canlandırır.</p>
+    </section>
+
+    <!-- SAĞ: analiz ve anlatım -->
+    <section class="analiz-sutun">
+      <article class="kart">
+        <div class="sekmeler" role="tablist">
+          <button role="tab" class="sekme secili" data-sekme="hazir" aria-selected="true">Hazır aramalar</button>
+          <button role="tab" class="sekme" data-sekme="serbest" aria-selected="false">Kendin dene</button>
+        </div>
+
+        <div id="sekme-hazir" class="sekme-icerik">
+          <p class="aciklama">Bu aramaların hiçbiri modelin eğitiminde kullanılmadı. Gerçekte dolandırıcılık mı, değil mi, arama bitince açıklanır.</p>
+          <div class="filtre" id="filtre">
+            <button class="cip secili" data-grup="hepsi">Hepsi</button>
+            <button class="cip" data-grup="dolandiricilik">Dolandırıcılık</button>
+            <button class="cip" data-grup="zor_normal">Gerçek ama şüpheli görünen</button>
+            <button class="cip" data-grup="normal">Sıradan</button>
+          </div>
+          <label class="etiket" for="arama-secim">Arama</label>
+          <select id="arama-secim"></select>
+        </div>
+
+        <div id="sekme-serbest" class="sekme-icerik" hidden>
+          <p class="aciklama">Kendi konuşmanızı yazın. Her satır <b>Arayan:</b> ya da <b>Siz:</b> ile başlasın.</p>
+          <label class="etiket" for="profil-secim">Arayan numara</label>
+          <select id="profil-secim"></select>
+          <label class="etiket" for="serbest-metin">Konuşma</label>
+          <textarea id="serbest-metin" rows="8" spellcheck="false"></textarea>
+          <p class="hata" id="serbest-hata" hidden></p>
+        </div>
+
+        <div class="kontroller">
+          <button class="dugme birincil" id="oynat-dugme">▶ Oynat</button>
+          <button class="dugme" id="adim-dugme" title="Bir tur ilerlet">⏭ Adım</button>
+          <button class="dugme" id="basa-dugme" title="Baştan başlat">↺ Baştan</button>
+          <div class="hiz" role="group" aria-label="Oynatma hızı">
+            <button class="cip" data-hiz="1">1×</button>
+            <button class="cip secili" data-hiz="3">3×</button>
+            <button class="cip" data-hiz="6">6×</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="kart">
+        <h3>Risk, konuşma ilerledikçe</h3>
+        <svg id="grafik" viewBox="0 0 640 240" role="img" aria-label="Tur tur risk grafiği"></svg>
+        <div class="lejant">
+          <span><i class="cizgi birlesik"></i>Birleşik risk (uyarı buna göre)</span>
+          <span><i class="cizgi metin"></i>Yalnız konuşma riski</span>
+          <span><i class="cizgi esik"></i>Uyarı eşiği</span>
+        </div>
+      </article>
+
+      <article class="kart katmanlar">
+        <div class="katman">
+          <h4><span class="no">1</span> Ağ verisi <small>arama başlamadan, içerik okunmadan</small></h4>
+          <dl id="ag-tablo" class="ag-tablo"></dl>
+          <div class="mini-risk"><span>Ağ riski</span><b id="ag-risk">–</b></div>
+        </div>
+        <div class="katman">
+          <h4><span class="no">2</span> Konuşma analizi <small>cihaz içinde, Türkçe</small></h4>
+          <div class="mini-risk"><span>Konuşma riski</span><b id="metin-risk">–</b></div>
+          <p class="etiket">Modelin en çok dikkat ettiği ifadeler</p>
+          <div id="ifadeler" class="ifadeler"><span class="soluk">Konuşma başlayınca görünür</span></div>
+        </div>
+        <div class="katman">
+          <h4><span class="no">3</span> Müdahale</h4>
+          <p id="mudahale" class="mudahale">Bekleniyor</p>
+        </div>
+      </article>
+
+      <article class="kart" id="sonuc-kart" hidden>
+        <h3>Sonuç</h3>
+        <div id="sonuc"></div>
+      </article>
+
+      <article class="kart">
+        <h3>Ölçülen başarım</h3>
+        <p class="aciklama">6 katlı gruplu çapraz doğrulama, 288 ana diyalog (2880 konuşma). Zor normal: dolandırıcılığa benzeyen gerçek aramalar (banka, kurye, yakının para istemesi…).</p>
+        <table class="basarim">
+          <thead><tr><th>Sistem</th><th>Yakalama</th><th>İlk 60 sn</th><th>Yanlış alarm<br><small>zor normal</small></th><th>Yanlış alarm<br><small>sıradan</small></th></tr></thead>
+          <tbody id="basarim-govde"></tbody>
+        </table>
+        <p class="dipnot">Ağ verisi gerçek operatör verisi değil, benzetimdir; bu yüzden hem temel hem kötümser varsayımlarla ölçüldü. Konuşma verisi yazılmış senaryolardan çoğaltıldı. Gerçek başarım, gerçek arama verisiyle yapılacak pilotta ölçülmelidir.</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="/static/uygulama.js"></script>
+</body>
+</html>
