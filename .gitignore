@@ -8,3 +8,4 @@ data/raw/
 *.wav
 *.mp3
 .ipynb_checkpoints/
+veri/uretilen/
