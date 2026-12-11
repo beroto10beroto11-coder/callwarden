@@ -165,7 +165,8 @@ def _kat_puanla(egitim_k, puanlanacak, ayar):
 
 def ic_secim(kayitlar, kat, ayarlar, n_jobs):
     """İç çapraz doğrulama: kayıtların her katı, kalan katlarla eğitilen
-    modelle puanlanır; ayar ve eşik bu kat dışı puanlardan seçilir."""
+    modelle puanlanır; ayar ve eşik bu kat dışı puanlardan seçilir.
+    Döner: (ölçüt, ayar, eşik, kat dışı kayıtlar, kat dışı puan dizileri)."""
     ic_katlar = sorted({kat[r["tohum_id"]] for r in kayitlar})
     bol = {
         j: ([r for r in kayitlar if kat[r["tohum_id"]] != j], [r for r in kayitlar if kat[r["tohum_id"]] == j])
@@ -185,7 +186,7 @@ def ic_secim(kayitlar, kat, ayarlar, n_jobs):
         a = d["akis"]
         anahtar = (a["talepten_once_veya_aninda"]["oran"], a["yakalama"]["oran"], d["konusma_sonu"]["roc_auc"])
         if en_iyi is None or anahtar > en_iyi[0]:
-            en_iyi = (anahtar, ayar, esik)
+            en_iyi = (anahtar, ayar, esik, k, p)
     return en_iyi
 
 
@@ -196,7 +197,7 @@ def capraz_dogrulama_ic(kayitlar, n_jobs):
         t0 = time.time()
         test_k = [r for r in kayitlar if kat[r["tohum_id"]] == f]
         disi = [r for r in kayitlar if kat[r["tohum_id"]] != f]
-        anahtar, ayar, esik = ic_secim(disi, kat, AYARLAR_IC, n_jobs)
+        anahtar, ayar, esik, _, _ = ic_secim(disi, kat, AYARLAR_IC, n_jobs)
         m = egit(disi, ayar)
         p_test = ortak.akis_puanlari(test_k, puanlayici(m, ayar[1]), ayar[1])
         d = ortak.degerlendir(test_k, p_test, esik)
@@ -228,7 +229,7 @@ def demo_modeli_ic(kayitlar, n_jobs):
     """Demo modeli: ayar ve eşik 6 katın tamamında iç çapraz doğrulamayla
     (96 zor normal tohum) seçilir, model 288 tohumun hepsiyle eğitilir."""
     kat = ortak.katlar(kayitlar)
-    _, ayar, esik = ic_secim(kayitlar, kat, AYARLAR_IC, n_jobs)
+    _, ayar, esik, _, _ = ic_secim(kayitlar, kat, AYARLAR_IC, n_jobs)
     m = egit(kayitlar, ayar)
     ortak.MODELLER.mkdir(exist_ok=True)
     joblib.dump({"model": m, "bicim": ayar[1], "esik": esik, "ayar": ayar_ad(ayar)}, ortak.MODELLER / "taban.joblib")
