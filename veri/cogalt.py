@@ -39,6 +39,9 @@ SEHIR = ["İstanbul", "Ankara", "İzmir", "Bursa", "Antalya", "Konya", "Adana", 
 AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim",
          "Kasım", "Aralık"]
 DOLGU = ["ııı", "şey", "yani", "hani", "ee"]
+# Düşürülürse anlamı tersine çeviren kelimeler (olumsuzluk, soru, karşıtlık): asla düşürülmez
+KORUNAN = {"değil", "değilim", "değilsiniz", "yok", "hayır", "asla", "sakın", "ama", "fakat",
+           "mı", "mi", "mu", "mü", "kimseye", "hiç", "hiçbir"}
 
 
 def tutar(r: random.Random, g: str) -> str:
@@ -91,7 +94,8 @@ def gurultu(metin: str, r: random.Random, noktalamasiz: bool) -> str:
         metin = re.sub(r"[^\w\s']", " ", metin.replace("I", "ı").replace("İ", "i").lower())
     kelimeler = []
     for k in metin.split():
-        if r.random() < 0.03:
+        sade = re.sub(r"[^\w]", "", k.replace("I", "ı").replace("İ", "i").lower())
+        if sade not in KORUNAN and r.random() < 0.02:
             continue
         kelimeler.append(k)
         if noktalamasiz and r.random() < 0.02:
