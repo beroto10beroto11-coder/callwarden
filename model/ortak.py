@@ -113,9 +113,12 @@ def ilk_talep_turu(kayit):
     return None
 
 
-def ilk_sinyal_turu(kayit):
+def ilk_sinyal_turu(kayit, en_az=1):
+    """O ana kadar en az `en_az` farklı sinyal türünün görüldüğü ilk tur."""
+    gorulen = set()
     for i, t in enumerate(kayit["konusma"], start=1):
-        if t.get("s"):
+        gorulen.update(t.get("s") or [])
+        if len(gorulen) >= en_az:
             return i
     return None
 
@@ -150,7 +153,7 @@ def esik_sec(kayitlar, puan_dizileri, hedef=HEDEF_YANLIS_ALARM):
         [p.max() for r, p in zip(kayitlar, puan_dizileri) if r["grup"] == "zor_normal"]
     )[::-1]
     izin = int(math.floor(hedef * len(tepe)))
-    return float(np.nextafter(tepe[izin], 1.0))
+    return float(np.nextafter(tepe[izin], np.inf))
 
 
 def kume_oran(satirlar, kosul, tohum=0):

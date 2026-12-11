@@ -25,7 +25,7 @@ from sklearn.pipeline import FeatureUnion, Pipeline
 
 from model import ortak
 
-AYARLAR = list(itertools.product(["tam", "onek"], ["birlesik", "ayri", "A"], [1.0, 8.0]))
+AYARLAR = list(itertools.product(["tam", "onek", "onek2"], ["birlesik", "ayri", "A"], [1.0, 8.0]))
 
 
 def _vektorlestirici():
@@ -62,7 +62,11 @@ def egitim_ornekleri(kayitlar, egitim, bicim):
     """egitim='tam': her konuşma bir kez, tamamıyla.
     egitim='onek': her konuşmanın tur tur kesilmiş halleri. Dolandırıcılıkta
     ilk sinyalden önceki kesitler (henüz ayırt edilemeyen selamlaşma)
-    kullanılmaz; normal aramaların tüm kesitleri 0 etiketlidir."""
+    kullanılmaz; normal aramaların tüm kesitleri 0 etiketlidir.
+    egitim='onek2': aynı, ama dolandırıcılık kesitleri en az iki farklı sinyal
+    türü görüldükten sonra başlar. Yalnızca "bankadan arıyorum" gibi tek bir
+    otorite cümlesi gerçek aramalarda da geçtiği için belirsizdir; bu
+    kesitler eğitimde hiç kullanılmaz."""
     X, y = [], []
     for r in kayitlar:
         n = len(r["konusma"])
@@ -70,7 +74,10 @@ def egitim_ornekleri(kayitlar, egitim, bicim):
             X.append(ortak.onek_metni(r, n, bicim))
             y.append(r["etiket"])
             continue
-        bas = ortak.ilk_sinyal_turu(r) if r["etiket"] == 1 else 1
+        if r["etiket"] == 1:
+            bas = ortak.ilk_sinyal_turu(r, en_az=2 if egitim == "onek2" else 1) or n
+        else:
+            bas = 1
         for k in range(bas or 1, n + 1):
             X.append(ortak.onek_metni(r, k, bicim))
             y.append(r["etiket"])
