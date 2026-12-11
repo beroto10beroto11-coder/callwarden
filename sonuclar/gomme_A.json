@@ -1,0 +1,139 @@
+{
+  "yontem": "6 katlı gruplu çapraz doğrulama",
+  "ayarlar": {
+    "model": "dbmdz/bert-base-turkish-128k-uncased",
+    "bicim": "A"
+  },
+  "katlar": [
+    {
+      "kat": 0,
+      "C": 1.0,
+      "esik": 14.319714546203613
+    },
+    {
+      "kat": 1,
+      "C": 1.0,
+      "esik": 17.096147537231445
+    },
+    {
+      "kat": 2,
+      "C": 1.0,
+      "esik": 12.783879280090332
+    },
+    {
+      "kat": 3,
+      "C": 0.1,
+      "esik": 13.202119827270508
+    },
+    {
+      "kat": 4,
+      "C": 0.01,
+      "esik": 8.691282272338867
+    },
+    {
+      "kat": 5,
+      "C": 0.01,
+      "esik": 4.083048343658447
+    }
+  ],
+  "havuz": {
+    "esik": [
+      4.083048343658447,
+      8.691282272338867,
+      12.783879280090332,
+      13.202119827270508,
+      14.319714546203613,
+      17.096147537231445
+    ],
+    "akis": {
+      "yakalama": {
+        "oran": 0.3611111111111111,
+        "n": 1440,
+        "n_tohum": 144,
+        "guven_95": [
+          0.2847048611111111,
+          0.4340451388888888
+        ]
+      },
+      "talepten_once_veya_aninda": {
+        "oran": 0.29583333333333334,
+        "n": 1440,
+        "n_tohum": 144,
+        "guven_95": [
+          0.22569444444444445,
+          0.3645833333333333
+        ]
+      },
+      "ilk_60_sn_icinde": {
+        "oran": 0.35625,
+        "n": 1440,
+        "n_tohum": 144,
+        "guven_95": [
+          0.28192708333333333,
+          0.4284722222222222
+        ]
+      },
+      "medyan_alarm_turu": 5.0,
+      "medyan_alarm_sn": 22.846153846153847,
+      "yanlis_alarm_zor_normal": {
+        "oran": 0.053125,
+        "n": 960,
+        "n_tohum": 96,
+        "guven_95": [
+          0.022916666666666665,
+          0.09270833333333334
+        ]
+      },
+      "yanlis_alarm_normal": {
+        "oran": 0.020833333333333332,
+        "n": 480,
+        "n_tohum": 48,
+        "guven_95": [
+          0.0,
+          0.0625
+        ]
+      }
+    },
+    "konusma_sonu": {
+      "roc_auc": 0.9376427469135803,
+      "kesinlik": 0.9906976744186047,
+      "duyarlilik": 0.29583333333333334,
+      "f1": 0.45561497326203204
+    },
+    "kirilim": {
+      "dolandiricilik_senaryo_yakalama": {
+        "banka_guvenlik": 0.5333,
+        "cekilis_hediye": 0.1667,
+        "edevlet_iade": 0.2667,
+        "emekli_promosyon": 0.3583,
+        "kargo_gumruk": 0.1667,
+        "masak": 0.5833,
+        "operator_hat": 0.2417,
+        "sahte_icra": 0.3833,
+        "sahte_kredi": 0.225,
+        "sahte_savci_polis": 0.6667,
+        "yakin_kaza": 0.325,
+        "yatirim_kripto": 0.4167
+      },
+      "dolandiricilik_zorluk_yakalama": {
+        "kolay": 0.5479,
+        "orta": 0.4062,
+        "zor": 0.1292
+      },
+      "zor_normal_tur_yanlis_alarm": {
+        "aile_para": 0.0,
+        "avukat_gercek": 0.05,
+        "gercek_banka": 0.1417,
+        "hastane_randevu": 0.0,
+        "kargo_kurye": 0.125,
+        "operator_satis": 0.0,
+        "resmi_bilgilendirme": 0.0,
+        "sigorta_satis": 0.1083
+      },
+      "asr_benzeri_yakalama": {
+        "false": 0.3722,
+        "true": 0.35
+      }
+    }
+  }
+}
