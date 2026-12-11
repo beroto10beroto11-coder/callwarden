@@ -1,107 +1,107 @@
 {
-  "yontem": "6 katlı gruplu çapraz doğrulama",
+  "yontem": "6 katlı iç içe gruplu çapraz doğrulama; ayar ve eşik iç çapraz doğrulamadan",
   "katlar": [
     {
       "kat": 0,
-      "ayar": "onek2/ayri/C=8",
-      "esik": 0.816527428914205,
-      "dogrulama_talepten_once": 0.7833333333333333,
-      "test_yakalama": 0.825,
-      "test_talepten_once": 0.6416666666666667,
-      "test_yanlis_alarm_zor": 0.11875
+      "ayar": "onek2/A/C=8",
+      "esik": 0.8777266973521001,
+      "ic_talepten_once": 0.5708333333333333,
+      "test_yakalama": 0.7333333333333333,
+      "test_talepten_once": 0.575,
+      "test_yanlis_alarm_zor": 0.0125
     },
     {
       "kat": 1,
-      "ayar": "onek2/A/C=8",
-      "esik": 0.7147050202040443,
-      "dogrulama_talepten_once": 0.6583333333333333,
-      "test_yakalama": 0.8541666666666666,
-      "test_talepten_once": 0.775,
-      "test_yanlis_alarm_zor": 0.125
+      "ayar": "onek2/A/C=1",
+      "esik": 0.7822312432149121,
+      "ic_talepten_once": 0.5783333333333334,
+      "test_yakalama": 0.8625,
+      "test_talepten_once": 0.7041666666666667,
+      "test_yanlis_alarm_zor": 0.0625
     },
     {
       "kat": 2,
-      "ayar": "onek2/A/C=8",
-      "esik": 0.8118988289590994,
-      "dogrulama_talepten_once": 0.7791666666666667,
-      "test_yakalama": 0.5958333333333333,
-      "test_talepten_once": 0.4875,
-      "test_yanlis_alarm_zor": 0.0125
+      "ayar": "onek2/A/C=1",
+      "esik": 0.8233044593842391,
+      "ic_talepten_once": 0.5208333333333334,
+      "test_yakalama": 0.525,
+      "test_talepten_once": 0.3875,
+      "test_yanlis_alarm_zor": 0.0
     },
     {
       "kat": 3,
-      "ayar": "onek2/A/C=8",
-      "esik": 0.9311373726205006,
-      "dogrulama_talepten_once": 0.6666666666666666,
-      "test_yakalama": 0.7375,
-      "test_talepten_once": 0.5625,
-      "test_yanlis_alarm_zor": 0.0125
+      "ayar": "onek2/birlesik/C=8",
+      "esik": 0.8959221200346215,
+      "ic_talepten_once": 0.48333333333333334,
+      "test_yakalama": 0.7958333333333333,
+      "test_talepten_once": 0.6791666666666667,
+      "test_yanlis_alarm_zor": 0.00625
     },
     {
       "kat": 4,
-      "ayar": "tam/A/C=8",
-      "esik": 0.8935114694578088,
-      "dogrulama_talepten_once": 0.4125,
-      "test_yakalama": 0.625,
-      "test_talepten_once": 0.44166666666666665,
-      "test_yanlis_alarm_zor": 0.04375
+      "ayar": "onek2/A/C=8",
+      "esik": 0.898457465647001,
+      "ic_talepten_once": 0.52,
+      "test_yakalama": 0.9125,
+      "test_talepten_once": 0.85,
+      "test_yanlis_alarm_zor": 0.10625
     },
     {
       "kat": 5,
       "ayar": "onek2/A/C=8",
-      "esik": 0.830258783952574,
-      "dogrulama_talepten_once": 0.5291666666666667,
-      "test_yakalama": 0.75,
-      "test_talepten_once": 0.6041666666666666,
-      "test_yanlis_alarm_zor": 0.10625
+      "esik": 0.8510810329265543,
+      "ic_talepten_once": 0.6191666666666666,
+      "test_yakalama": 0.8458333333333333,
+      "test_talepten_once": 0.7416666666666667,
+      "test_yanlis_alarm_zor": 0.1375
     }
   ],
   "havuz": {
     "esik": [
-      0.7147050202040443,
-      0.8118988289590994,
-      0.816527428914205,
-      0.830258783952574,
-      0.8935114694578088,
-      0.9311373726205006
+      0.7822312432149121,
+      0.8233044593842391,
+      0.8510810329265543,
+      0.8777266973521001,
+      0.8959221200346215,
+      0.898457465647001
     ],
     "akis": {
       "yakalama": {
-        "oran": 0.73125,
+        "oran": 0.7791666666666667,
         "n": 1440,
         "n_tohum": 144,
         "guven_95": [
-          0.6618055555555555,
-          0.7986111111111112
+          0.7118055555555556,
+          0.8409722222222222
         ]
       },
       "talepten_once_veya_aninda": {
-        "oran": 0.5854166666666667,
+        "oran": 0.65625,
         "n": 1440,
         "n_tohum": 144,
         "guven_95": [
-          0.5104166666666666,
-          0.6652951388888888
+          0.5819444444444445,
+          0.7256944444444444
         ]
       },
       "ilk_60_sn_icinde": {
-        "oran": 0.71875,
+        "oran": 0.7486111111111111,
         "n": 1440,
         "n_tohum": 144,
         "guven_95": [
-          0.6485937500000001,
-          0.7854340277777777
+          0.6784548611111112,
+          0.8125
         ]
       },
       "medyan_alarm_turu": 7.0,
-      "medyan_alarm_sn": 29.07692307692308,
+      "medyan_alarm_sn": 29.53846153846154,
       "yanlis_alarm_zor_normal": {
-        "oran": 0.06979166666666667,
+        "oran": 0.05416666666666667,
         "n": 960,
         "n_tohum": 96,
         "guven_95": [
-          0.029166666666666667,
-          0.12291666666666666
+          0.01875,
+          0.10106770833333319
         ]
       },
       "yanlis_alarm_normal": {
@@ -115,103 +115,104 @@
       }
     },
     "konusma_sonu": {
-      "roc_auc": 0.9829161844135802,
-      "kesinlik": 0.9808612440191388,
-      "duyarlilik": 0.7118055555555556,
-      "f1": 0.8249496981891349
+      "roc_auc": 0.9838792438271605,
+      "kesinlik": 0.981998199819982,
+      "duyarlilik": 0.7576388888888889,
+      "f1": 0.8553508428067425
     },
     "kirilim": {
       "dolandiricilik_senaryo_yakalama": {
-        "banka_guvenlik": 0.8,
-        "cekilis_hediye": 0.65,
-        "edevlet_iade": 0.8667,
+        "banka_guvenlik": 0.8333,
+        "cekilis_hediye": 0.7167,
+        "edevlet_iade": 0.9167,
         "emekli_promosyon": 1.0,
-        "kargo_gumruk": 0.7167,
-        "masak": 0.9167,
-        "operator_hat": 0.6,
-        "sahte_icra": 0.8917,
-        "sahte_kredi": 0.8333,
-        "sahte_savci_polis": 0.9083,
-        "yakin_kaza": 0.0583,
-        "yatirim_kripto": 0.5333
+        "kargo_gumruk": 0.725,
+        "masak": 0.9917,
+        "operator_hat": 0.625,
+        "sahte_icra": 0.7333,
+        "sahte_kredi": 0.8583,
+        "sahte_savci_polis": 1.0,
+        "yakin_kaza": 0.2833,
+        "yatirim_kripto": 0.6667
       },
       "dolandiricilik_zorluk_yakalama": {
-        "kolay": 0.7583,
-        "orta": 0.7771,
-        "zor": 0.6583
+        "kolay": 0.8521,
+        "orta": 0.7604,
+        "zor": 0.725
       },
       "zor_normal_tur_yanlis_alarm": {
         "aile_para": 0.0,
         "avukat_gercek": 0.0833,
-        "gercek_banka": 0.3083,
+        "gercek_banka": 0.2333,
         "hastane_randevu": 0.0,
-        "kargo_kurye": 0.0,
-        "operator_satis": 0.0,
-        "resmi_bilgilendirme": 0.1667,
-        "sigorta_satis": 0.0
+        "kargo_kurye": 0.0083,
+        "operator_satis": 0.1,
+        "resmi_bilgilendirme": 0.0,
+        "sigorta_satis": 0.0083
       },
       "asr_benzeri_yakalama": {
-        "false": 0.7417,
-        "true": 0.7208
+        "false": 0.7917,
+        "true": 0.7667
       }
     }
   },
-  "demo_ayari": "onek2/A/C=8",
+  "demo_ayari": "onek2/birlesik/C=1",
+  "demo_esik": 0.792326315205986,
   "senaryo_disi": {
-    "ayar": "onek2/A/C=8",
+    "ayar": "onek2/birlesik/C=1",
     "senaryo": {
       "banka_guvenlik": {
-        "yakalama": 0.6666666666666666,
-        "talepten_once": 0.575
+        "yakalama": 0.8083333333333333,
+        "talepten_once": 0.5916666666666667
       },
       "cekilis_hediye": {
-        "yakalama": 0.5,
-        "talepten_once": 0.3333333333333333
+        "yakalama": 0.49166666666666664,
+        "talepten_once": 0.325
       },
       "edevlet_iade": {
-        "yakalama": 0.8333333333333334,
-        "talepten_once": 0.3
+        "yakalama": 0.9166666666666666,
+        "talepten_once": 0.525
       },
       "emekli_promosyon": {
-        "yakalama": 0.5833333333333334,
-        "talepten_once": 0.31666666666666665
+        "yakalama": 0.5916666666666667,
+        "talepten_once": 0.325
       },
       "kargo_gumruk": {
-        "yakalama": 0.43333333333333335,
-        "talepten_once": 0.14166666666666666
+        "yakalama": 0.325,
+        "talepten_once": 0.016666666666666666
       },
       "masak": {
-        "yakalama": 0.975,
-        "talepten_once": 0.775
+        "yakalama": 0.7583333333333333,
+        "talepten_once": 0.575
       },
       "operator_hat": {
-        "yakalama": 0.39166666666666666,
-        "talepten_once": 0.25
+        "yakalama": 0.31666666666666665,
+        "talepten_once": 0.18333333333333332
       },
       "sahte_icra": {
-        "yakalama": 0.23333333333333334,
-        "talepten_once": 0.11666666666666667
+        "yakalama": 0.48333333333333334,
+        "talepten_once": 0.14166666666666666
       },
       "sahte_kredi": {
-        "yakalama": 0.5083333333333333,
-        "talepten_once": 0.26666666666666666
+        "yakalama": 0.7416666666666667,
+        "talepten_once": 0.425
       },
       "sahte_savci_polis": {
-        "yakalama": 0.825,
-        "talepten_once": 0.6416666666666667
+        "yakalama": 0.85,
+        "talepten_once": 0.6333333333333333
       },
       "yakin_kaza": {
         "yakalama": 0.0,
         "talepten_once": 0.0
       },
       "yatirim_kripto": {
-        "yakalama": 0.5,
-        "talepten_once": 0.31666666666666665
+        "yakalama": 0.35833333333333334,
+        "talepten_once": 0.15
       }
     },
     "ortalama": {
-      "yakalama": 0.5375,
-      "talepten_once": 0.3361111111111111
+      "yakalama": 0.5534722222222223,
+      "talepten_once": 0.32430555555555557
     }
   }
 }
